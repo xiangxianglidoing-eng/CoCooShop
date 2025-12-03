@@ -1,0 +1,56 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>cn.xiangxiang.cocooshop</groupId>
+        <artifactId>CoCooShop</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <groupId>cn.xiangxiang.cocooshop.admin</groupId>
+    <artifactId>CoCooShopAdmin</artifactId>
+
+    <dependencies>
+        <dependency>
+            <groupId>cn.xiangxiang.cocooshop</groupId>
+            <artifactId>CoCooShopBase</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.xiangxiang.cocooshop</groupId>
+            <artifactId>CoCooShopCommon</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.alibaba.fastjson2</groupId>
+            <artifactId>fastjson2-extension-spring5</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
