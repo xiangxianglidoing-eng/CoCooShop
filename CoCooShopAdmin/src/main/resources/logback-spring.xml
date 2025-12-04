@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="true" scanPeriod="60 seconds">
+    <!-- 读取application.yml中的log.path属性 -->
+    <springProperty scope="context" name="APP_NAME"
+                    source="spring.application.name" defaultValue="CoCooShop"/>
+
+    <!-- 1. 定义日志格式常量：包含链路追踪ID -->
+    <property name="LOG_PATTERN" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [GlobalTrace=%X{X-Global-Trace-ID}, Span=%X{X-Span-ID}, ParentSpan=%X{X-Parent-Span-ID}] %logger{50} - %msg%n"/>
+
+    <!-- 2. 定义日志输出目录（可通过系统变量或配置文件覆盖） -->
+    <property name="LOG_HOME" value="${user.home}/logs/${APP_NAME}"/>
+
+    <!-- 3. 全局上下文名称 -->
+    <contextName>${APP_NAME}</contextName>
+
+    <!-- 开发环境配置 -->
+    <springProfile name="dev">
+        <include resource="./logback-dev.xml"/>
+    </springProfile>
+
+    <!-- 生产环境配置 -->
+    <springProfile name="prod">
+        <include resource="./logback-prod.xml"/>
+    </springProfile>
+</configuration>

@@ -19,6 +19,7 @@ public class LoginServiceImpl implements LoginService {
         loginDTO.setToken("xxxxxxx");
 
         log.info("登录: userName: {}, token={}",loginDTO.getUsername(),loginDTO.getToken());
+        log.error("登录: userName: {}, token={}",loginDTO.getUsername(),loginDTO.getToken());
 
         return loginDTO;
     }

@@ -19,7 +19,7 @@ public class HttpFastJson2Serializer implements WebMvcConfigurer {
         FastJsonHttpMessageConverter converter = new FastJsonHttpMessageConverter();
 
         FastJsonConfig config = new FastJsonConfig();
-        config.setDateFormat("yyyy-MM-dd HH:mm:ss");
+        config.setDateFormat("yyyy-MM-dd");
         config.setCharset(StandardCharsets.UTF_8);
 
         converter.setFastJsonConfig(config);

@@ -1,23 +1,10 @@
 spring:
   application:
     name: CoCooShopAdmin
-  fastjson2:
-    # 全局编码格式
-    charset: UTF-8
-    # 日期格式化（全局生效）
-    date-format: yyyy-MM-dd HH:mm:ss
-    # 序列化特性（多个特性用逗号分隔）
-    serializer-features:
-      - WriteNullStringAsEmpty        # null字符串转为""
-      - WriteNullNumberAsZero         # null数字转为0
-      - WriteNullBooleanAsFalse       # null布尔值转为false
-      - WriteMapNullValue             # 输出null字段（默认不输出）
-      - PrettyFormat                  # 格式化JSON输出（开发环境用）
-      - WriteEnumUsingToString        # 枚举序列化使用toString()
-    # 反序列化特性
-    parser-features:
-      - IgnoreNotMatch                # 忽略JSON中与实体类不匹配的字段
-      - AllowUnQuotedFieldNames       # 允许JSON字段名不带引号
-      - AllowSingleQuotes             # 允许JSON字段名使用单引号
+  profiles:
+    active: dev
 server:
   port: 80
+
+logging:
+  config: classpath:logback-spring.xml

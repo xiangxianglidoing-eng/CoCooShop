@@ -1,7 +1,7 @@
 package cn.xiangxiang.cocooshop.admin.config;
 
-import cn.xiangxiang.cocooshop.base.common.exception.BusinessException;
-import cn.xiangxiang.cocooshop.base.common.http.BaseResponse;
+import cn.xiangxiang.cocooshop.common.exception.BusinessException;
+import cn.xiangxiang.cocooshop.common.http.BaseResponse;
 import com.alibaba.fastjson2.JSON;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.BindingResult;

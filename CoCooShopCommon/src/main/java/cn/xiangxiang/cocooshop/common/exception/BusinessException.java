@@ -1,4 +1,4 @@
-package cn.xiangxiang.cocooshop.base.common.exception;
+package cn.xiangxiang.cocooshop.common.exception;
 
 public class BusinessException extends RuntimeException{
     private Integer code;

@@ -1,4 +1,4 @@
-package cn.xiangxiang.cocooshop.base.common.http;
+package cn.xiangxiang.cocooshop.common.http;
 
 import java.io.Serializable;
 

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<included>
+    <!-- 1. 生产环境文件Appender（同步，先定义，避免引用失败） -->
+    <appender name="FILE_PROD" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <!-- 硬编码路径（避免变量解析失败，稳定优先） -->
+        <file>${LOG_HOME}/prod/${APP_NAME}-info.log</file>
+        <!-- 按天滚动 + 大小触发滚动 -->
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/prod/${APP_NAME}-info-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory> <!-- 保留30天日志 -->
+            <totalSizeCap>10GB</totalSizeCap> <!-- 总日志大小上限 -->
+        </rollingPolicy>
+        <triggeringPolicy class="ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy">
+            <maxFileSize>100MB</maxFileSize> <!-- 单文件最大100MB -->
+        </triggeringPolicy>
+        <!-- 日志编码器（硬编码格式+字符集，无变量报错） -->
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+        <!-- 日志级别过滤（仅输出INFO及以上） -->
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>INFO</level>
+        </filter>
+    </appender>
+
+    <!-- 2. 异步Appender（后定义，引用上面的FILE_PROD，仅保留兼容配置） -->
+    <appender name="ASYNC_FILE_PROD" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="FILE_PROD"/> <!-- 引用同步Appender -->
+        <queueSize>10000</queueSize> <!-- 异步队列大小 -->
+        <discardingThreshold>0</discardingThreshold> <!-- 不丢弃任何日志 -->
+        <includeCallerData>false</includeCallerData> <!-- 不包含调用栈，提升性能 -->
+        <neverBlock>false</neverBlock> <!-- 队列满时阻塞，不丢失日志 -->
+    </appender>
+
+    <!-- 3. 生产环境错误日志Appender（单独输出ERROR级别） -->
+    <appender name="ERROR_FILE_PROD" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/prod/${APP_NAME}-error.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/prod/${APP_NAME}-error-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+        <!-- 仅接收ERROR级别日志 -->
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>ERROR</level>
+            <onMatch>ACCEPT</onMatch>
+            <onMismatch>DENY</onMismatch>
+        </filter>
+    </appender>
+
+    <!-- 4. 根日志配置（核心，关联所有Appender） -->
+    <root level="INFO">
+        <appender-ref ref="ASYNC_FILE_PROD"/> <!-- 异步输出到普通日志 -->
+        <appender-ref ref="ERROR_FILE_PROD"/> <!-- 单独输出错误日志 -->
+    </root>
+
+    <!-- 5. 降低第三方框架日志冗余（Spring框架仅输出INFO及以上） -->
+    <logger name="org.springframework" level="INFO" additivity="false">
+        <appender-ref ref="ASYNC_FILE_PROD"/>
+    </logger>
+</included>

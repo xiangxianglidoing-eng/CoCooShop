@@ -1,7 +1,7 @@
 package cn.xiangxiang.cocooshop.admin.controller;
 
 import cn.hutool.core.bean.BeanUtil;
-import cn.xiangxiang.cocooshop.base.common.http.BaseResponse;
+import cn.xiangxiang.cocooshop.common.http.BaseResponse;
 import cn.xiangxiang.cocooshop.admin.dto.service.LoginDTO;
 import cn.xiangxiang.cocooshop.admin.service.LoginService;
 import cn.xiangxiang.cocooshop.admin.dto.request.LoginRequest;

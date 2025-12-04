@@ -1,6 +1,6 @@
 package cn.xiangxiang.cocooshop.admin.controller;
 
-import cn.xiangxiang.cocooshop.base.common.http.BaseResponse;
+import cn.xiangxiang.cocooshop.common.http.BaseResponse;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
