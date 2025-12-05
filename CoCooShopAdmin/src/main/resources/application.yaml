@@ -8,3 +8,67 @@ server:
 
 logging:
   config: classpath:logback-spring.xml
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  # 实体类别名包（扫描实体类）
+  type-aliases-package: cn.xiangxiang.cocooshop.admin.domain
+  # Mapper.xml 文件位置（若有自定义 XML，需配置）
+  mapper-locations: classpath:mappers/**/*.xml
+  # 配置主键生成策略（默认雪花算法）
+  global-config:
+    db-config:
+      id-type: AUTO # 主键自增（根据业务选：AUTO/ASSIGN_ID）
+      logic-delete-field: isDeleted # 逻辑删除字段名
+      logic-delete-value: 1 # 逻辑删除值
+      logic-not-delete-value: 0 # 逻辑未删除值
+  # 日志配置（开发环境开启，方便调试 SQL）
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true # 下划线转驼峰（如 user_name → userName）
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    # 1. 基础数据库连接配置
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/cocoo_shop_admin?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: CoCoo@123456
+    # 2. 指定 Druid 连接池（核心）
+    type: com.alibaba.druid.pool.DruidDataSource
+    # 3. Druid 专属配置（核心参数，按需调整）
+    druid:
+      # 连接池基础参数
+      initial-size: 5 # 初始化连接数（默认0，建议5-10）
+      min-idle: 5 # 最小空闲连接数
+      max-active: 20 # 最大活跃连接数（建议不超过30，避免占用过多数据库资源）
+      max-wait: 60000 # 获取连接的最大等待时间（ms），超时抛异常
+      time-between-eviction-runs-millis: 60000 # 检测空闲连接的间隔时间（ms）
+      min-evictable-idle-time-millis: 300000 # 空闲连接的最小存活时间（ms），超过则回收
+      # 4. 连接有效性检测（必须开启，避免获取无效连接）
+      validation-query: SELECT 1 FROM DUAL # MySQL 有效性检测 SQL
+      test-while-idle: true # 空闲时检测连接有效性
+      test-on-borrow: false # 获取连接时不检测（提升性能，靠 test-while-idle 兜底）
+      test-on-return: false # 归还连接时不检测
+      # 5. 连接池缓存（PSCache，提升 SQL 执行效率）
+      pool-prepared-statements: true # 开启 PSCache
+      max-pool-prepared-statement-per-connection-size: 20 # 每个连接的 PSCache 大小
+      # 6. 过滤器（开启监控/统计/防SQL注入）
+      filters: stat,wall,log4j2 # stat=监控统计，wall=防SQL注入，log4j2=日志
+      # 7. 监控配置（可选，开启后可访问 Druid 监控页面）
+      web-stat-filter:
+        enabled: true # 开启 Web 监控过滤器
+        url-pattern: /* # 监控所有 URL
+        exclusions: "*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*" # 排除静态资源和监控页面
+      stat-view-servlet:
+        enabled: true # 开启监控页面
+        url-pattern: /druid/* # 监控页面访问路径（http://localhost:8080/druid）
+        reset-enable: false # 禁止重置监控数据（生产环境建议关闭）
+        login-username: admin # 监控页面登录用户名
+        login-password: 123456 # 监控页面登录密码
+        allow: 127.0.0.1 # 允许访问的 IP（生产环境指定内网 IP，如 192.168.1.0/24）
+        # deny: 192.168.1.100 # 禁止访问的 IP（可选）
